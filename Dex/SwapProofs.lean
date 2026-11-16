@@ -1,5 +1,6 @@
 import Dex.Pool
 import Verity.Proofs.Stdlib.Automation
+import Contracts.ProofKit
 import Verity.Core.Model.NonReentrantGuard
 
 /-!
@@ -17,24 +18,8 @@ open Verity Contracts Dex
 
 namespace Dex.ProofKit
 
-theorem bind_success {α β : Type} {m : Contract α} {f : α → Contract β}
-    {s s' : ContractState} {b : β}
-    (h : Verity.bind m f s = .success b s') :
-    ∃ a s1, m s = .success a s1 ∧ f a s1 = .success b s' := by
-  unfold Verity.bind at h
-  cases hm : m s
-  · rename_i a s1
-    rw [hm] at h
-    exact ⟨a, s1, rfl, h⟩
-  · rw [hm] at h
-    simp at h
-
-theorem require_success {c : Bool} {msg : String} {s s' : ContractState} {u : Unit}
-    (h : Verity.require c msg s = .success u s') : c = true ∧ s' = s := by
-  unfold Verity.require at h
-  split at h <;> simp_all
-
-
+-- The stepping lemmas come from Verity's `Contracts.ProofKit`.
+export Contracts.ProofKit (bind_success require_success)
 
 /-- The amount that arrived, as `settle` computes it (`b - (r - out)` or 0) never exceeds `b`. -/
 theorem input_le (b r out : Uint256) :
