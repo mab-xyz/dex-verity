@@ -350,8 +350,9 @@ What you must trust for the proofs to say something about the chain:
 - **The model of external calls.** Tokens are an arbitrary adversary: the theorems quantify
   over every answer and every world change. The burn theorem uses Verity's narrower
   `CallbackBounded` model, in which a callback is a sequence of the pool's own entry points.
-- **The Verity fork.** `lakefile.lean` pins `mab-xyz/verity` (branch `ours`). Three of its
-  fixes matter here:
+- **The Verity fork.** `lakefile.lean` pins `mab-xyz/verity` at `135c5adca`: branch `ours` plus
+  `feat/copybytes-struct-member` and `feat/proof-toolkit-memory`, which provides the
+  `Contracts.ProofKit` stepping lemmas the proofs use. Three of its fixes matter here:
   - real `keccak256` and CREATE2 semantics, needed for F5 (`fix/edsl-memory-hash-semantics`);
   - loops that run like the bytecode, needed for P1 and L5 (`fix/foreach-executable-iterates`);
   - token reads answered by the adversary even inside helpers and view-only entry points,
