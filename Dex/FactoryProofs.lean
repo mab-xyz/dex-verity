@@ -145,7 +145,6 @@ theorem createPool_address (ctx : ExecutableCallContext) (tokenA tokenB : Addres
       have hce : codeHash = expected := by simpa using heq
       refine ⟨salt, ?_⟩
       rw [← hv, ← hpw]
-      simp only at hk hexp ⊢
       rw [hk, hce, ← hexp]
       rfl
     · simp at h

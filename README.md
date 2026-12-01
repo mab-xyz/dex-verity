@@ -1,7 +1,7 @@
 # dex-verity
 
 A constant-product automated market maker (AMM), in the style of Uniswap V2. It is written in
-[Verity](https://github.com/mab-xyz/verity), a Lean 4 language for smart contracts, and
+[Verity](https://github.com/lfglabs-dev/verity), a Lean 4 language for smart contracts, and
 compiled by Verity to EVM bytecode. Lean proves 24 properties of the contracts. Foundry tests
 the compiled bytecode: unit, fuzz, invariant and differential tests, plus mutation testing.
 
@@ -350,14 +350,13 @@ What you must trust for the proofs to say something about the chain:
 - **The model of external calls.** Tokens are an arbitrary adversary: the theorems quantify
   over every answer and every world change. The burn theorem uses Verity's narrower
   `CallbackBounded` model, in which a callback is a sequence of the pool's own entry points.
-- **The Verity fork.** `lakefile.lean` pins `mab-xyz/verity` at `135c5adca`: branch `ours` plus
-  `feat/copybytes-struct-member` and `feat/proof-toolkit-memory`, which provides the
-  `Contracts.ProofKit` stepping lemmas the proofs use. Three of its fixes matter here:
-  - real `keccak256` and CREATE2 semantics, needed for F5 (`fix/edsl-memory-hash-semantics`);
-  - loops that run like the bytecode, needed for P1 and L5 (`fix/foreach-executable-iterates`);
+- **The Verity version.** `lakefile.lean` pins upstream `lfglabs-dev/verity` at `7e960d04e`,
+  which provides the `Contracts.ProofKit` stepping lemmas the proofs use. Three of its
+  semantics matter here:
+  - real `keccak256` and CREATE2 semantics, needed for F5 (lfglabs-dev/verity#2751);
+  - loops that run like the bytecode, needed for P1 and L5 (#2750);
   - token reads answered by the adversary even inside helpers and view-only entry points,
-    which makes "for every token behaviour" true for `mint`, `sync` and `swap`
-    (`fix/view-call-helpers-adversary`).
+    which makes "for every token behaviour" true for `mint`, `sync` and `swap` (#2752).
 
 ## Reproduce
 

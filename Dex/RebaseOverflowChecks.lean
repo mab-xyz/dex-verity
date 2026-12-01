@@ -26,7 +26,8 @@ private def ctx (balance : Nat) : ExecutableCallContext := .ofAdversary {
 private def step (r : ContractResult α) : Except String (α × ContractState) :=
   match r with
   | .success a s => .ok (a, s)
-  | .revert msg _ => .error msg
+  | .revert (.errorString msg) _ => .error msg
+  | .revert payload _ => .error (reprStr payload)
 
 private def check (p : Bool) (message : String) : Except String Unit :=
   if p then .ok () else .error message

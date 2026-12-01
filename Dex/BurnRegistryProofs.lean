@@ -22,22 +22,22 @@ def SupplyLocked (c : Uint256) (w : ContractState) : Prop :=
   LockedInv (fun w => w.storage 5 = c) 9 w
 
 theorem supplyLocked_frame (c : Uint256) (w : ContractState) (cs : List ExternalCall)
-    (r : List Nat) (h : SupplyLocked c w) :
-    SupplyLocked c { w with calls := cs, returndata := r } := h
+    (r : List Nat) (rr : Option (List UInt8)) (h : SupplyLocked c w) :
+    SupplyLocked c { w with calls := cs, returndata := r, rawReturndata := rr } := h
 
 /-- A token transfer preserves any invariant the registry preserves. -/
 theorem erc20Write_preserves {Inv : ContractState → Prop} {entrypoints : EntrypointRegistry}
     {adv : AdversaryModel} {name : String} {token : Address} {args : List Uint256}
     {s s' : ContractState} {u : Unit}
     (hbound : CallbackBounded entrypoints adv) (hreg : RegistryPreserves Inv entrypoints adv)
-    (hframe : ∀ w cs r, Inv w → Inv { w with calls := cs, returndata := r })
+    (hframe : ∀ w cs r rr, Inv w → Inv { w with calls := cs, returndata := r, rawReturndata := rr })
     (hInv : Inv s) (h : erc20Write adv name token args s = .success u s') : Inv s' := by
   unfold erc20Write at h
   have hpost : Inv ((commonExternalCall adv
       (linkedCallSite name args 0 .call token.toNat)).run s).snd := by
     rw [commonExternalCall, externalCall_run]
     simp only [ContractResult.snd, denoteCallJournaled]
-    exact hframe _ _ _ (hbound.denoteCall_preserves_registry Inv entrypoints hreg _
+    exact hframe _ _ _ _ (hbound.denoteCall_preserves_registry Inv entrypoints hreg _
       { world := s, gasRemaining := _ } hInv)
   revert hpost
   generalize (commonExternalCall adv (linkedCallSite name args 0 .call token.toNat)).run s = r at h
