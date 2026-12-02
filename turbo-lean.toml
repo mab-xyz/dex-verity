@@ -1,0 +1,21 @@
+[host_effects]
+trust = [
+  # `#leansearch` / `#loogle`: read an API-URL env var and call `curl`; emit messages only.
+  "LeanSearchClient.Syntax",
+  "LeanSearchClient.LoogleSyntax",
+  # `says`: in CI (env `CI`) it also re-checks the suggested tactic; the proof is the same.
+  "Mathlib.Tactic.Says",
+  # `include_str` of git-tracked `widget/src/penrose/*` files of the pinned checkout.
+  "Mathlib.Tactic.Widget.StringDiagram",
+  "Mathlib.Tactic.Widget.CommDiag",
+  # `#clear_deprecations` maintenance command (file reads/writes on invocation only).
+  "Mathlib.Tactic.Linter.FindDeprecations",
+  # `#eval` of pure computations (parser / Float / list sanity checks): messages only.
+  "Mathlib.Tactic.Linter.ValidatePRTitle",
+  "Mathlib.Analysis.Real.Pi.Chudnovsky",
+  "Mathlib.Order.Interval.Lex",
+  # Defines `#test` (a macro over `#eval` of randomized testing): reports or fails only.
+  "Plausible.Testable",
+  # Components `include_str` their git-tracked `widget/js/*.js` of the pinned checkout.
+  "ProofWidgets.*",
+]
