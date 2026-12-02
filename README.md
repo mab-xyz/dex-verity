@@ -367,6 +367,11 @@ forge test                                # unit, fuzz, invariant, differential
 scripts/mutants.sh                        # every mutant must be KILLED
 ```
 
+`turbo-lean.toml` lets `turbo-lean ci-verify --project-dir . --base <ref>` reuse Lake's build of
+dependency modules that read files or the environment at elaboration (ProofWidgets' `include_str`
+of its JS, Mathlib widgets, `#leansearch`). `ci-verify` reads the file only with `--base`, from
+that ref, so a change cannot widen the policy it is checked under.
+
 ## License
 
 Apache License 2.0, see [LICENSE](LICENSE).
